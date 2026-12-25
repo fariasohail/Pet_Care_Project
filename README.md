@@ -108,11 +108,4 @@ pet-care-jikimee/
 - **Flexbox** and **Grid** make the layout fit any screen size.
 - Buttons grow slightly when you hover over them (`transform: scale(1.05)`).
 
-### Possible viva questions
-- **Why Flask?** It is small and simple, and easy to learn for a project of this size.
-- **Why SQLite?** It needs no installation, it is built into Python, and it saves data in a single file.
-- **What is `?` in the SQL?** A placeholder. It inserts user data safely and prevents **SQL injection**.
-- **What is `flash()`?** It shows a one-time message, such as "Expense saved!".
-- **What is `base.html`?** A parent template. The other pages use `{% extends "base.html" %}`, so the header and menu are written only once.
-- **Why redirect after POST?** So the form is not sent a second time when the page is refreshed.
-- **What does `required` do in the form?** The browser will not submit the form if that field is empty.
+
