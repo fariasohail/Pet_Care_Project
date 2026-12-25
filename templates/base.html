@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Care Jikimee</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">🐾 Pet Care <span>Jikimee</span></a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/pets">My Pets</a>
+      <a href="/schedule">Schedule</a>
+      <a href="/cost">Cost</a>
+    </nav>
+  </header>
+
+  <main>
+    {% for message in get_flashed_messages() %}
+      <p class="flash">{{ message }}</p>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>Made with 💗 for our little friends</footer>
+</body>
+</html>

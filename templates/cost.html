@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>💰 Cost</h1>
+
+{% if pets %}
+<form method="POST" class="card form">
+  <h2>Add an expense</h2>
+  <select name="pet_id">
+    {% for p in pets %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+  </select>
+  <input name="item" placeholder="What did you buy?" required>
+  <select name="category">
+    <option>Food</option><option>Vet</option><option>Toys</option>
+    <option>Grooming</option><option>Other</option>
+  </select>
+  <input name="amount" type="number" min="0" step="0.01" placeholder="Amount" required>
+  <input name="day" type="date" required>
+  <button>Save</button>
+</form>
+{% else %}
+<p class="empty">Please <a href="/pets">add a pet</a> first.</p>
+{% endif %}
+
+<section class="stats">
+  <div class="stat peach"><b>{{ currency }} {{ "%.2f"|format(total) }}</b>Total spent</div>
+  <div class="stat pink">
+    {% for c in by_category %}<p>{{ c.category }}: {{ currency }} {{ "%.0f"|format(c.total) }}</p>
+    {% else %}<p>No categories yet</p>{% endfor %}
+    By category
+  </div>
+  <div class="stat mint">
+    {% for p in by_pet %}<p>{{ p.name }}: {{ currency }} {{ "%.0f"|format(p.total) }}</p>
+    {% else %}<p>No pets yet</p>{% endfor %}
+    By pet
+  </div>
+</section>
+
+<div class="card">
+  <h2>All expenses</h2>
+  <table>
+    <tr><th>Date</th><th>Pet</th><th>Item</th><th>Category</th><th>Amount</th><th></th></tr>
+    {% for c in costs %}
+    <tr>
+      <td>{{ c.day }}</td><td>{{ c.pet }}</td><td>{{ c.item }}</td>
+      <td>{{ c.category }}</td><td>{{ currency }} {{ "%.2f"|format(c.amount) }}</td>
+      <td>
+        <form method="POST" action="/cost/delete/{{ c.id }}"><button class="del">✕</button></form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="empty">No expenses yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

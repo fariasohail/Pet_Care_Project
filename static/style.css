@@ -1,0 +1,143 @@
+/* Pet Care Jikimee - cute pastel theme */
+:root {
+  --pink: #ffd6e0;
+  --mint: #d4f5e9;
+  --peach: #ffe5cc;
+  --lilac: #e8dcff;
+  --cream: #fffaf5;
+  --text: #5a4a5e;
+  --accent: #ff8fab;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Segoe UI", sans-serif;
+  background: var(--cream);
+  background-image: radial-gradient(var(--pink) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;      /* tiny polka dots */
+  color: var(--text);
+}
+
+/* ---------- header ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 16px 32px;
+  background: white;
+  border-bottom: 4px dashed var(--pink);
+}
+.logo { font-size: 24px; font-weight: bold; color: var(--text); text-decoration: none; }
+.logo span { color: var(--accent); }
+nav a {
+  margin-left: 8px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  color: var(--text);
+  text-decoration: none;
+}
+nav a:hover { background: var(--pink); }
+
+/* ---------- page ---------- */
+main { max-width: 900px; margin: 30px auto; padding: 0 16px; }
+h1 { text-align: center; }
+h2 { margin-top: 0; font-size: 20px; }
+
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 20px 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 6px 0 var(--lilac);
+}
+
+.hero { text-align: center; padding: 20px; }
+.hero h1 { font-size: 32px; }
+
+.flash {
+  background: var(--mint);
+  padding: 12px;
+  border-radius: 16px;
+  text-align: center;
+}
+.empty { color: #a99aac; text-align: center; }
+.small { font-size: 13px; color: #a99aac; }
+a { color: var(--accent); }
+
+/* ---------- forms ---------- */
+.form { display: flex; flex-wrap: wrap; gap: 10px; }
+.form h2 { width: 100%; }
+input, select {
+  flex: 1 1 150px;
+  padding: 10px 14px;
+  border: 2px solid var(--pink);
+  border-radius: 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--cream);
+}
+input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { transform: scale(1.05); }
+button.del { background: #ffc2c2; color: #a83f5b; padding: 6px 12px; }
+button.ok { background: #8fd9b6; color: #2f6b52; padding: 6px 12px; }
+
+/* ---------- stats boxes ---------- */
+.stats { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.stat {
+  flex: 1 1 200px;
+  padding: 20px;
+  border-radius: 24px;
+  text-align: center;
+  color: var(--text);
+  text-decoration: none;
+}
+.stat b { display: block; font-size: 28px; }
+.stat p { margin: 4px 0; font-size: 14px; }
+.pink { background: var(--pink); }
+.mint { background: var(--mint); }
+.peach { background: var(--peach); }
+
+/* ---------- pets grid ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+.pet { text-align: center; }
+.pet h3 { margin: 6px 0; }
+.pet p { margin: 4px 0; }
+.emoji {
+  font-size: 44px;
+  width: 80px; height: 80px;
+  line-height: 80px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--peach);
+}
+
+/* ---------- schedule rows ---------- */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 2px dotted var(--pink);
+}
+.row.done span:first-child { text-decoration: line-through; opacity: 0.5; }
+.actions { display: flex; gap: 6px; }
+
+/* ---------- cost table ---------- */
+table { width: 100%; border-collapse: collapse; }
+th { background: var(--lilac); text-align: left; padding: 10px; }
+td { padding: 10px; border-bottom: 2px dotted var(--pink); }
+
+footer { text-align: center; padding: 20px; color: #a99aac; }

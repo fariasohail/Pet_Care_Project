@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🐾 My Pets</h1>
+
+<!-- INPUT: form to add a pet -->
+<form method="POST" class="card form">
+  <h2>Add a new pet</h2>
+  <input name="name" placeholder="Pet name" required>
+  <select name="kind">
+    <option>🐶 Dog</option><option>🐱 Cat</option><option>🐰 Rabbit</option>
+    <option>🐦 Bird</option><option>🐟 Fish</option><option>🐹 Other</option>
+  </select>
+  <input name="age" type="number" min="0" max="50" placeholder="Age (years)" required>
+  <input name="owner" placeholder="Owner name" required>
+  <button>Add Pet</button>
+</form>
+
+<!-- OUTPUT: list of saved pets -->
+<div class="grid">
+  {% for p in pets %}
+    <div class="card pet">
+      <div class="emoji">{{ p.kind[:1] }}</div>
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.kind[2:] }} · {{ p.age }} yrs</p>
+      <p class="small">Owner: {{ p.owner }}</p>
+      <form method="POST" action="/pets/delete/{{ p.id }}">
+        <button class="del">Remove</button>
+      </form>
+    </div>
+  {% else %}
+    <p class="empty">No pets yet. Add your first one above!</p>
+  {% endfor %}
+</div>
+{% endblock %}

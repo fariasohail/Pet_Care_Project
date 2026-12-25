@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Welcome to Pet Care Jikimee 🐶🐱🐰</h1>
+  <p>Keep your furry friends happy, healthy and on time.</p>
+</section>
+
+<section class="stats">
+  <a href="/pets" class="stat pink"><b>{{ pets }}</b>Pets</a>
+  <a href="/schedule" class="stat mint"><b>{{ tasks }}</b>Tasks to do</a>
+  <a href="/cost" class="stat peach"><b>{{ currency }} {{ "%.0f"|format(spent) }}</b>Total spent</a>
+</section>
+
+<section class="card">
+  <h2>⏰ Coming up next</h2>
+  {% for t in upcoming %}
+    <p class="row"><span>{{ t.task }} for <b>{{ t.pet }}</b> — {{ t.day }} at {{ t.time }}</span></p>
+  {% else %}
+    <p class="empty">Nothing planned yet. <a href="/schedule">Add a task</a></p>
+  {% endfor %}
+</section>
+{% endblock %}

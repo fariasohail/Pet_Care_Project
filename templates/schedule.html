@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>⏰ Schedule</h1>
+
+{% if pets %}
+<form method="POST" class="card form">
+  <h2>Add a task</h2>
+  <select name="pet_id">
+    {% for p in pets %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+  </select>
+  <select name="task">
+    <option>🍖 Feeding</option><option>🦮 Walk</option><option>🛁 Bath</option>
+    <option>✂️ Grooming</option><option>💊 Medicine</option><option>🏥 Vet Visit</option>
+  </select>
+  <input name="day" type="date" required>
+  <input name="time" type="time" required>
+  <button>Add Task</button>
+</form>
+{% else %}
+<p class="empty">Please <a href="/pets">add a pet</a> first.</p>
+{% endif %}
+
+<div class="card">
+  <h2>All tasks</h2>
+  {% for t in tasks %}
+    <div class="row {{ 'done' if t.done }}">
+      <span>{{ t.task }} for <b>{{ t.pet }}</b> — {{ t.day }} at {{ t.time }}</span>
+      <span class="actions">
+        <form method="POST" action="/schedule/done/{{ t.id }}">
+          <button class="ok">{{ 'Undo' if t.done else 'Done ✓' }}</button>
+        </form>
+        <form method="POST" action="/schedule/delete/{{ t.id }}">
+          <button class="del">✕</button>
+        </form>
+      </span>
+    </div>
+  {% else %}
+    <p class="empty">No tasks yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
